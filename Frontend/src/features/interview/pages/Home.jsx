@@ -1,47 +1,45 @@
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import "../style/home.scss"
 import { useInterview } from '../hooks/useInterview'
 import { useNavigate } from 'react-router-dom'
 
 const Home = () => {
 
-    const { loading, generateReport, reports, getReports } = useInterview()
-    const navigate = useNavigate()
-
+    const { loading, generateReport, reports = [], getReports, report } = useInterview()
+    
     const [jobDescription, setJobDescription] = useState("")
     const [selfDescription, setSelfDescription] = useState("")
     const resumeRef = useRef(null)
+    const navigate = useNavigate()
+    console.log(report);
+
+    // Page load hone par reports load karo
+    useEffect(() => {
+        getReports()
+    }, [])
 
     const handleGenerate = async () => {
         const resumeFile = resumeRef.current?.files[0]
 
-        if (!resumeFile) {
-            alert("Please upload a resume")
+        if (!jobDescription.trim() && !resumeFile) {
+            alert("Please provide Job Description or upload a Resume")
             return
         }
 
-        const data = await generateReport({
-            jobDescription,
-            selfDescription,
-            resumeFile
-        })
+        try {
+            const data = await generateReport({
+                jobDescription,
+                selfDescription,
+                resumeFile
+            })
 
-        if (data && data._id ) {
-            navigate(`/interview/${data._id}`)
+            if (data && data._id) {
+                navigate(`/interview/${data._id}`)
+            }
+        } catch (error) {
+            console.error("Error generating report:", error)
+            alert("Failed to generate interview report. Please try again.")
         }
-    }
-
-    // Yeh button add kiya taaki user manually reports refresh kar sake (blinking se bachne ke liye)
-    const handleLoadReports = () => {
-        getReports()
-    }
-
-    if (loading) {
-        return (
-            <main className='loading-screen'>
-                <h1>Loading your interview plan...</h1>
-            </main>
-        )
     }
 
     return (
@@ -95,22 +93,15 @@ const Home = () => {
                         onClick={handleGenerate}
                         disabled={loading}
                     >
-                        {loading ? "Generating..." : 'Generate Interview Report'}
+                        {loading ? "Generating..." : "Generate Interview Report"}
                     </button>
                 </div>
             </div>
 
-            {/* Load Reports Button - Blinking avoid karne ke liye */}
-            <div style={{ textAlign: "center", margin: "20px 0" }}>
-                <button onClick={handleLoadReports} className="generate-btn" style={{background: "#666"}}>
-                    Load My Recent Reports
-                </button>
-            </div>
-
-            {/* Recent Reports List  */}
+            {/* Recent Reports List */}
             {reports.length > 0 && (
                 <section className='recent-reports'>
-                    <h2>My Recent Interview Plan</h2>
+                    <h2>My Recent Interview Plans</h2>
                     <ul className='reports-list'>
                         {reports.map(report => (
                             <li 

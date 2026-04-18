@@ -76,8 +76,14 @@ const RoadMapDay = ({ day }) => (
 
 const Interview = () => {
   const [activeNav, setActiveNav] = useState('technical')
-  const { report, loading, getResumePdf } = useInterview()
+  const { report, loading, getResumePdf, getReportById } = useInterview()
   const { interviewId } = useParams()
+
+  useEffect(() => {
+    if (interviewId) {
+      getReportById(interviewId)
+    }
+  }, [interviewId])
 
   if (loading || !report) {
     return <div className='interview-page'><h2 style={{textAlign: 'center', padding: '50px'}}>Loading your interview report...</h2></div>

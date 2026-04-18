@@ -34,11 +34,16 @@ export const useInterview = () => {
 
         try {
             const response = await getInterviewReportById(interviewId)
-            setReport(response.interviewReport)
-            return response.interviewReport
+            
+            // Sirf yeh line change ki hai
+            const fetchedReport = response.interviewReport || response.data || response;
+            
+            setReport(fetchedReport);
+            return fetchedReport;
         }
         catch (error) {
             console.error("Get Report By Id Error:", error)
+            throw error;           // re-throw kiya taaki frontend mein error handle ho sake
         }
         finally {
             setLoading(false)
@@ -50,8 +55,8 @@ export const useInterview = () => {
 
         try {
             const response = await getAllInterviewReports()
-            setReport(response.interviewReport || response)  
-            return response.interviewReport || response
+            setReports(response.interviewReports)  
+            return response.interviewReports 
         } 
         catch (error) {
             console.error("Get All Reports Error:", error)

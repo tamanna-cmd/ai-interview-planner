@@ -4,7 +4,7 @@ const tokenBlackListModel = require("../models/blacklist.model")
 
 
 async function authUser(req, res, next){
-    const token = req.cookies.token
+    let token = req.cookies?.token
 
     if (!token && req.headers.authorization) {
         const authHeader = req.headers.authorization;

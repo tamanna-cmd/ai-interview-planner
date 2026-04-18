@@ -74,8 +74,7 @@ async function generateInterviewReport({ resume, selfDescription, jobDescription
         });
 
         const text = response.text;
-        console.log("Raw AI Response:", text);
-
+        
         console.log("✅ Interview Report Generated Successfully!");
         return JSON.parse(text);
 

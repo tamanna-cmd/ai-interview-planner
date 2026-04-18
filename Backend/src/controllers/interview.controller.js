@@ -47,7 +47,7 @@ async function generateInterviewReportController(req, res){
  */
 async function getInterviewReportByIdController(req, res){
 
-    const { interviewId } = req.params
+    const {interviewId} = req.params
 
     const interviewReport = await interviewReportModel.findOne({_id: interviewId, user: req.user.id})
 
@@ -68,7 +68,6 @@ async function getInterviewReportByIdController(req, res){
  */
 async function getAllInterviewReportsController(req, res){
     const interviewReports = await interviewReportModel.find({ user: req.user.id}).sort({ createdAt: -1}).select("-resume -selfDescription -jobDescription -_v -technicalQuestions -behavioralQuestions -skillGaps -preparationPlan")
-
         res.status(200).json({
             message: "Interview Reports fetched successfully",
             interviewReports

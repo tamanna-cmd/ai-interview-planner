@@ -1,7 +1,0 @@
-27bZRMdTf4RXt_n
-
-
-mongodb+srv://Tamanna:27bZRMdTf4RXt_n@resume-builder-cluster.vwsvun9.mongodb.net/resume-builder
-
-
-npm i bcrypt.js jsonwebtoken cookie-parser
